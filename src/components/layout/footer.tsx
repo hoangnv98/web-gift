@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { Mail, MapPin, Phone, Clock, ShieldCheck, BadgeCheck, Landmark, MessageCircle, FileText, Star } from "lucide-react";
+import { Mail, MapPin, Phone, Clock, BadgeCheck, Landmark, MessageCircle, FileText, Star } from "lucide-react";
 import { getNavigation, getPolicies, getSettings } from "@/lib/cms";
 import { COMPANY, REQUIRED_POLICIES } from "@/lib/company";
 import { Container } from "@/components/ui/container";
@@ -75,17 +75,22 @@ export async function Footer() {
             <Star className="size-4 fill-current" /> Đánh giá chúng tôi trên Google Maps
           </Link>
 
-          <h3 className="mt-8 font-sans text-xs font-semibold uppercase tracking-[0.2em] text-gold-400">Chứng nhận</h3>
-          <div className="mt-5 flex flex-wrap gap-3">
-            <a href={site.bctUrl || "http://online.gov.vn"} target="_blank" rel="noopener noreferrer" className="flex h-14 w-40 items-center gap-2 rounded-lg border border-dashed border-gold-500/50 bg-white/5 px-3 text-left text-[11px] leading-tight text-cream-200/80 hover:bg-white/10">
-              {site.bctBadge ? <Image src={site.bctBadge.card} alt={site.bctBadge.alt} width={140} height={48} className="h-10 w-auto object-contain" /> : <><ShieldCheck className="size-6 shrink-0 text-gold-400" />Đã thông báo Bộ Công Thương</>}
-            </a>
-            {site.dmcaUrl ? (
-              <a href={site.dmcaUrl} target="_blank" rel="noopener noreferrer" className="flex h-14 w-40 items-center gap-2 rounded-lg border border-dashed border-gold-500/50 bg-white/5 px-3 text-[11px] leading-tight text-cream-200/80 hover:bg-white/10"><BadgeCheck className="size-6 shrink-0 text-gold-400" />DMCA Protected</a>
-            ) : (
-              <div className="flex h-14 w-40 items-center gap-2 rounded-lg border border-dashed border-gold-500/50 bg-white/5 px-3 text-[11px] leading-tight text-cream-200/80"><BadgeCheck className="size-6 shrink-0 text-gold-400" />DMCA Protected</div>
-            )}
-          </div>
+          {/* Chỉ hiện khi đã có xác nhận thật: gắn logo "đã thông báo" khi chưa được xác nhận là bị xử phạt. */}
+          {(site.bctBadge && site.bctUrl) || site.dmcaUrl ? (
+            <>
+              <h3 className="mt-8 font-sans text-xs font-semibold uppercase tracking-[0.2em] text-gold-400">Chứng nhận</h3>
+              <div className="mt-5 flex flex-wrap gap-3">
+                {site.bctBadge && site.bctUrl && (
+                  <a href={site.bctUrl} target="_blank" rel="noopener noreferrer" className="flex h-14 w-40 items-center gap-2 rounded-lg border border-dashed border-gold-500/50 bg-white/5 px-3 text-left text-[11px] leading-tight text-cream-200/80 hover:bg-white/10">
+                    <Image src={site.bctBadge.card} alt={site.bctBadge.alt} width={140} height={48} className="h-10 w-auto object-contain" />
+                  </a>
+                )}
+                {site.dmcaUrl && (
+                  <a href={site.dmcaUrl} target="_blank" rel="noopener noreferrer" className="flex h-14 w-40 items-center gap-2 rounded-lg border border-dashed border-gold-500/50 bg-white/5 px-3 text-[11px] leading-tight text-cream-200/80 hover:bg-white/10"><BadgeCheck className="size-6 shrink-0 text-gold-400" />DMCA Protected</a>
+                )}
+              </div>
+            </>
+          ) : null}
           <p className="mt-5 text-xs leading-relaxed text-cream-200/60">{site.name} không bán rượu cho người dưới 18 tuổi và phụ nữ đang mang thai.</p>
         </div>
       </Container>
