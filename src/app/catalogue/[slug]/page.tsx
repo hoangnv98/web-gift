@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
-import { ChevronRight, Phone, MessageCircle, Printer, Truck, FileCheck2 } from "lucide-react";
+import { ChevronRight, Phone, Printer, Truck, FileCheck2 } from "lucide-react";
 import { formatPrice, discountPercent } from "@/lib/utils";
 import { getProduct, getProducts, getSettings, siteUrl } from "@/lib/cms";
 import { getRelated, occasionLabel } from "@/lib/catalogue";
@@ -13,7 +13,7 @@ import { BlossomIcon } from "@/components/ui/logo";
 import { ProductGallery } from "@/components/catalogue/product-gallery";
 import { ProductCard } from "@/components/catalogue/product-card";
 import { SectionHeading } from "@/components/ui/section-heading";
-import { AddToCartButton, WishlistButton } from "@/components/catalogue/product-actions";
+import { WishlistButton, ZaloQuoteButton } from "@/components/catalogue/product-actions";
 import { AgeGate } from "@/components/layout/age-gate";
 
 export async function generateStaticParams() {
@@ -112,13 +112,12 @@ async function ProductDetail({ params }: Pick<PageProps<"/catalogue/[slug]">, "p
             </div>
 
             <div className="mt-8 flex flex-wrap gap-3">
-              <AddToCartButton slug={product.slug} size="lg" className="flex-1" />
+              <ZaloQuoteButton code={product.code} size="lg" className="flex-1" />
               <WishlistButton slug={product.slug} />
             </div>
             <div className="mt-3 flex flex-wrap gap-3">
-              <Button href="/qua-doanh-nghiep#bao-gia" variant="gold" className="flex-1">Nhận báo giá sỉ</Button>
+              <Button href={`/qua-doanh-nghiep?san-pham=${encodeURIComponent(product.code)}#bao-gia`} variant="gold" className="flex-1">Gửi yêu cầu báo giá sỉ</Button>
               <Button href={site.hotlineHref} variant="outline"><Phone className="size-4" /> {site.hotline}</Button>
-              {site.zalo && <Button href={site.zalo} variant="ghost" className="px-4" aria-label="Zalo"><MessageCircle className="size-5" /></Button>}
             </div>
 
             <ul className="mt-8 grid gap-3 text-sm text-ink-600">

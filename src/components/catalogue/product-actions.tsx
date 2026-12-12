@@ -1,21 +1,30 @@
 "use client";
 
 import { useState } from "react";
-import { Check, Heart, ShoppingBag } from "lucide-react";
+import { Check, Heart, MessageCircle } from "lucide-react";
 import { cn } from "@/lib/utils";
+import { COMPANY } from "@/lib/company";
 import { store, useStore } from "@/lib/store";
 import { Button } from "@/components/ui/button";
 
-export function AddToCartButton({ slug, size = "md", className, label = "Thêm vào giỏ" }: { slug: string; size?: "sm" | "md" | "lg"; className?: string; label?: string }) {
-  const [added, setAdded] = useState(false);
+/**
+ * Mở Zalo của công ty để khách hỏi giá. Zalo không cho điền sẵn tin nhắn,
+ * nên copy sẵn câu "Báo giá set TQ-xx" để khách chỉ việc dán.
+ */
+export function ZaloQuoteButton({ code, size = "md", className, label = "Báo giá qua Zalo" }: { code: string; size?: "sm" | "md" | "lg"; className?: string; label?: string }) {
+  const [copied, setCopied] = useState(false);
   return (
     <Button
-      variant={added ? "primary" : "ruby"}
+      variant="ruby"
       size={size}
       className={className}
-      onClick={() => { store.addToCart(slug); setAdded(true); window.setTimeout(() => setAdded(false), 1600); }}
+      title={`Mở Zalo ${COMPANY.hotline}, mã ${code} được copy sẵn để dán vào tin nhắn`}
+      onClick={() => {
+        navigator.clipboard?.writeText(`Báo giá set ${code}`).then(() => { setCopied(true); window.setTimeout(() => setCopied(false), 2500); }, () => {});
+        window.open(COMPANY.zalo, "_blank", "noopener,noreferrer");
+      }}
     >
-      {added ? <><Check className="size-4" /> Đã thêm</> : <><ShoppingBag className="size-4" /> {label}</>}
+      {copied ? <><Check className="size-4" /> Đã copy mã {code}</> : <><MessageCircle className="size-4" /> {label}</>}
     </Button>
   );
 }

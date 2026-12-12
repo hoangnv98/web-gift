@@ -8,7 +8,7 @@ import { cn } from "@/lib/utils";
 import type { Product } from "@/lib/cms";
 import { badgeLabel, catalogueColumns, catalogueLabel, formatVnd, shortProductName } from "@/lib/catalogue";
 import { Lightbox } from "./lightbox";
-import { AddToCartButton, WishlistButton } from "./product-actions";
+import { WishlistButton, ZaloQuoteButton } from "./product-actions";
 
 /**
  * Ô sản phẩm trên /catalogue theo mẫu catalogue in: ảnh lớn + 3 ảnh phụ, bên dưới là dải
@@ -87,7 +87,7 @@ export function CatalogueItem({ product, priority = false, brand }: { product: P
       <div className="mt-auto flex flex-wrap items-center justify-between gap-3 pt-5">
         <p className="min-w-0 text-xs font-medium text-ink-500">{product.material.label}{product.tagline ? ` · ${product.tagline}` : ""}</p>
         <div className="flex gap-2">
-          <AddToCartButton slug={product.slug} size="sm" />
+          <ZaloQuoteButton code={product.code} size="sm" />
           <Link href={`/catalogue/${product.slug}`} className="inline-flex h-10 items-center rounded-full border border-ink-900 px-4 text-[13px] font-bold text-ink-900 transition-colors hover:bg-ink-900 hover:text-cream-50">Chi tiết</Link>
         </div>
       </div>

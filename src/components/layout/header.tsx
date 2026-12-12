@@ -3,8 +3,8 @@
 import { useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { BookOpen, ChevronDown, FileBadge2, Heart, Menu, Phone, Search, ShoppingBag, X } from "lucide-react";
-import { cn, formatPrice } from "@/lib/utils";
+import { BookOpen, ChevronDown, FileBadge2, Heart, Menu, MessageCircle, Phone, Search, X } from "lucide-react";
+import { cn } from "@/lib/utils";
 import type { Navigation, Settings } from "@/lib/cms";
 import type { ProductLite } from "@/lib/catalogue";
 import { useStore } from "@/lib/store";
@@ -16,7 +16,7 @@ import { ProductMegaMenu, ProductMenuMobile } from "./product-menu";
 import { arrangeMainNav, PRODUCT_PAGES, PROFILE_LINK, type MenuGroup } from "@/lib/product-menu";
 
 export interface HeaderProps {
-  settings: Pick<Settings, "name" | "slogan" | "tagline" | "hotline" | "hotlineHref">;
+  settings: Pick<Settings, "name" | "slogan" | "tagline" | "hotline" | "hotlineHref" | "zalo">;
   navigation: Navigation;
   products: ProductLite[];
   productMenu: MenuGroup[];
@@ -30,11 +30,8 @@ export function Header({ settings: site, navigation, products, productMenu }: He
   const [searchOpen, setSearchOpen] = useState(false);
   const mobileOpen = openPath === pathname;
   const catOpen = catPath === pathname;
-  const { cart, wishlist } = useStore();
+  const { wishlist } = useStore();
 
-  const priceOf = (slug: string) => products.find((p) => p.slug === slug)?.price ?? 0;
-  const cartCount = Object.values(cart).reduce((a, b) => a + b, 0);
-  const cartTotal = Object.entries(cart).reduce((sum, [slug, qty]) => sum + priceOf(slug) * qty, 0);
   const hasHot = navigation.megaMenu.some((c) => c.items.some((i) => i.hot));
   const navEntries = arrangeMainNav(navigation.mainNav);
   const productsActive = PRODUCT_PAGES.some((h) => pathname.startsWith(h));
@@ -73,16 +70,15 @@ export function Header({ settings: site, navigation, products, productMenu }: He
               <Heart className="size-5" />
               {wishlist.length > 0 && <Count n={wishlist.length} />}
             </Link>
-            <Link href="/gio-hang" className="flex h-11 items-center gap-2 rounded-full px-2 hover:bg-white/10 sm:pr-4" aria-label="Giỏ hàng">
-              <span className="relative grid size-9 place-items-center">
-                <ShoppingBag className="size-5" />
-                {cartCount > 0 && <Count n={cartCount} />}
+            <a href={site.zalo} target="_blank" rel="noopener noreferrer" className="flex h-11 items-center gap-2 rounded-full px-2 hover:bg-white/10 sm:pr-4" aria-label={`Nhắn Zalo ${site.hotline}`}>
+              <span className="grid size-9 place-items-center rounded-full bg-gold-gradient text-navy-900">
+                <MessageCircle className="size-5" />
               </span>
               <span className="hidden flex-col leading-tight sm:flex">
-                <span className="text-[10px] uppercase tracking-wider text-cream-200/70">Giỏ hàng</span>
-                <span className="text-sm font-bold text-gold-300">{formatPrice(cartTotal)}</span>
+                <span className="text-[10px] uppercase tracking-wider text-cream-200/70">Báo giá qua Zalo</span>
+                <span className="text-sm font-bold text-gold-300">{site.hotline}</span>
               </span>
-            </Link>
+            </a>
             <button type="button" onClick={() => setOpenPath(mobileOpen ? null : pathname)} className="grid size-11 place-items-center rounded-full hover:bg-white/10 lg:hidden" aria-label={mobileOpen ? "Đóng menu" : "Mở menu"} aria-expanded={mobileOpen}>
               {mobileOpen ? <X className="size-5" /> : <Menu className="size-5" />}
             </button>

@@ -3,8 +3,7 @@
 import { useSyncExternalStore } from "react";
 
 /**
- * Giỏ hàng + yêu thích + cờ (age gate) lưu trong localStorage.
- * Khi có backend, thay module này bằng API + session.
+ * Yêu thích + cờ (age gate) lưu trong localStorage. Trường cart giữ lại để đọc dữ liệu cũ, không còn dùng.
  */
 export interface StoreState {
   cart: Record<string, number>; // slug -> qty
@@ -58,24 +57,6 @@ export function useStore() {
 }
 
 export const store = {
-  addToCart(slug: string, qty = 1) {
-    load();
-    commit({ ...state, cart: { ...state.cart, [slug]: (state.cart[slug] ?? 0) + qty } });
-  },
-  setQty(slug: string, qty: number) {
-    load();
-    const cart = { ...state.cart };
-    if (qty <= 0) delete cart[slug];
-    else cart[slug] = qty;
-    commit({ ...state, cart });
-  },
-  removeFromCart(slug: string) {
-    store.setQty(slug, 0);
-  },
-  clearCart() {
-    load();
-    commit({ ...state, cart: {} });
-  },
   toggleWishlist(slug: string) {
     load();
     const has = state.wishlist.includes(slug);
