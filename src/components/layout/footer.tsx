@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
-import { Mail, MapPin, Phone, Clock, BadgeCheck, Landmark, MessageCircle, FileText, Star } from "lucide-react";
+import Script from "next/script";
+import { Mail, MapPin, Phone, Clock, Landmark, MessageCircle, FileText, Star } from "lucide-react";
 import { getNavigation, getPolicies, getSettings } from "@/lib/cms";
 import { COMPANY, REQUIRED_POLICIES } from "@/lib/company";
 import { Container } from "@/components/ui/container";
@@ -85,9 +86,7 @@ export async function Footer() {
                     <Image src={site.bctBadge.card} alt={site.bctBadge.alt} width={140} height={48} className="h-10 w-auto object-contain" />
                   </a>
                 )}
-                {site.dmcaUrl && (
-                  <a href={site.dmcaUrl} target="_blank" rel="noopener noreferrer" className="flex h-14 w-40 items-center gap-2 rounded-lg border border-dashed border-gold-500/50 bg-white/5 px-3 text-[11px] leading-tight text-cream-200/80 hover:bg-white/10"><BadgeCheck className="size-6 shrink-0 text-gold-400" />DMCA Protected</a>
-                )}
+                {site.dmcaUrl && <DmcaBadge url={site.dmcaUrl} />}
               </div>
             </>
           ) : null}
@@ -129,5 +128,20 @@ function FooterLink({ href, children }: { href: string; children: React.ReactNod
     <li>
       <Link href={href} className="text-cream-200/75 transition-colors hover:text-gold-300">{children}</Link>
     </li>
+  );
+}
+
+/** Huy hiệu DMCA chính thức (mã do dmca.com cấp). Ảnh lấy theo ID trong link trạng thái. */
+function DmcaBadge({ url }: { url: string }) {
+  const href = url.startsWith("//") ? `https:${url}` : url;
+  const id = new URL(href).searchParams.get("ID");
+  return (
+    <>
+      <a href={href} title="DMCA.com Protection Status" className="dmca-badge flex h-14 items-center" target="_blank" rel="noopener noreferrer">
+        {/* eslint-disable-next-line @next/next/no-img-element -- ảnh huy hiệu phải tải thẳng từ dmca.com để họ xác minh */}
+        <img src={`https://images.dmca.com/Badges/dmca-badge-w200-5x1-07.png${id ? `?ID=${id}` : ""}`} alt="DMCA.com Protection Status" width={200} height={40} loading="lazy" />
+      </a>
+      <Script src="https://images.dmca.com/Badges/DMCABadgeHelper.min.js" strategy="lazyOnload" />
+    </>
   );
 }
